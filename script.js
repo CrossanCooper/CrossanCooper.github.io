@@ -7,9 +7,8 @@ if (year) {
 document.querySelectorAll(".abstract-toggle").forEach((button) => {
   const abstractId = button.getAttribute("aria-controls");
   const abstract = document.getElementById(abstractId);
-  const label = button.querySelector(".bracketed-link-label");
 
-  if (!abstract || !label) {
+  if (!abstract) {
     return;
   }
 
@@ -18,7 +17,6 @@ document.querySelectorAll(".abstract-toggle").forEach((button) => {
     const shouldExpand = !isExpanded;
 
     button.setAttribute("aria-expanded", String(shouldExpand));
-    label.textContent = shouldExpand ? "hide abstract" : "abstract";
     abstract.hidden = !shouldExpand;
   });
 });
